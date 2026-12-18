@@ -1,0 +1,114 @@
+import React from 'react';
+import { View, Text, Pressable } from 'react-native';
+import { filterModalStyles as s } from './FilterModal.styles';
+import { FilterState } from '../types';
+
+export const PRESET_BUDGETS = [
+  { label: 'Under ₹5K', value: 5000 },
+  { label: 'Under ₹10K', value: 10000 },
+  { label: 'Under ₹20K', value: 20000 },
+  { label: 'Under ₹50K', value: 50000 },
+  { label: 'Any', value: 100000 },
+];
+
+interface FilterPriceSectionProps {
+  t: (k: string) => string;
+  draft: FilterState;
+  sliderPct: number;
+  trackWidth: number;
+  setTrackWidth: (w: number) => void;
+  trackWidthRef: React.MutableRefObject<number>;
+  panHandlers: any;
+  handlePriceSelect: (val: number) => void;
+}
+
+export const FilterPriceSection: React.FC<FilterPriceSectionProps> = ({
+  t,
+  draft,
+  sliderPct,
+  trackWidth,
+  setTrackWidth,
+  trackWidthRef,
+  panHandlers,
+  handlePriceSelect,
+}) => {
+  return (
+    <View style={s.section}>
+      <Text style={s.sectionLabel}>{t('price_range') || 'Price Range'}</Text>
+
+      <View style={s.sliderContainer}>
+        {/* Draggable & Tappable Touch Container */}
+        <View
+          style={s.sliderTouchArea}
+          onLayout={(e) => {
+            const w = e.nativeEvent.layout.width;
+            if (w > 0) {
+              trackWidthRef.current = w;
+              setTrackWidth(w);
+            }
+          }}
+          {...panHandlers}
+        >
+          <View style={s.sliderTrack} pointerEvents="none">
+            <View
+              style={[
+                s.sliderFill,
+                {
+                  width:
+                    trackWidth > 0
+                      ? Math.max(12, Math.min(trackWidth, sliderPct * (trackWidth - 24) + 12))
+                      : `${sliderPct * 100}%`,
+                },
+              ]}
+              pointerEvents="none"
+            />
+            <View
+              style={[
+                s.sliderThumb,
+                {
+                  left:
+                    trackWidth > 0
+                      ? Math.max(0, Math.min(trackWidth - 24, sliderPct * (trackWidth - 24)))
+                      : `${sliderPct * 100}%`,
+                  marginLeft: trackWidth > 0 ? 0 : -12,
+                },
+              ]}
+              pointerEvents="none"
+            />
+          </View>
+        </View>
+
+        {/* Price Labels */}
+        <View style={s.priceLabelsRow}>
+          <Text style={s.priceLabelText}>₹ 0</Text>
+          <Text style={s.priceLabelText}>
+            {draft.maxPrice >= 100000
+              ? '₹ 1,00,000+'
+              : `₹ ${draft.maxPrice.toLocaleString('en-IN')}`}
+          </Text>
+        </View>
+
+        {/* Quick Budget Preset Pills */}
+        <View style={s.presetPillsRow}>
+          {PRESET_BUDGETS.map((p) => {
+            const isSelected =
+              (p.value === 100000 && draft.maxPrice >= 100000) ||
+              draft.maxPrice === p.value;
+            return (
+              <Pressable
+                key={p.label}
+                style={[s.presetPill, isSelected && s.presetPillActive]}
+                onPress={() => handlePriceSelect(p.value)}
+              >
+                <Text style={[s.presetPillText, isSelected && s.presetPillTextActive]}>
+                  {p.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+    </View>
+  );
+};
+

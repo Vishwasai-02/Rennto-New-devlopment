@@ -1,0 +1,1 @@
+Add approved splash artwork here. The Expo native splash background is configured in app.json.

@@ -1,0 +1,32 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+**/.env
+**/.env.local
+**/.env.development
+**/.env.production
+!**/.env.example
+
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/venv/
+**/.venv/
+**/*.sqlite3
+
+# Node
+**/node_modules/
+**/.expo/
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+
+/Rennto/Rennto-Backend/.env.production

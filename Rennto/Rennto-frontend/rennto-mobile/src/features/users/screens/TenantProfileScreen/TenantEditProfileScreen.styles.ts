@@ -1,0 +1,226 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+  },
+  flexOne: {
+    flex: 1,
+  },
+  header: {
+    paddingHorizontal: 18,
+    paddingBottom: 18,
+    borderBottomLeftRadius: 22,
+    borderBottomRightRadius: 22,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  backBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  headerTextWrap: {
+    flex: 1,
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  headerSubtitle: {
+    fontSize: 13,
+    color: '#EDE9FE',
+    marginTop: 2,
+  },
+  loadingState: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 14,
+    color: '#64748B',
+    fontWeight: '500',
+  },
+  scrollContent: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
+  },
+  formCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 18,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 12,
+    elevation: 2,
+  },
+  fieldGroup: {
+    marginBottom: 16,
+  },
+  lastFieldGroup: {
+    marginBottom: 22,
+  },
+  fieldLabel: {
+    fontSize: 13.5,
+    fontWeight: '600',
+    color: '#1E293B',
+    marginBottom: 7,
+  },
+  fieldLabelInline: {
+    fontSize: 13.5,
+    fontWeight: '600',
+    color: '#1E293B',
+  },
+  input: {
+    minHeight: 48,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: '#E2E8F0',
+    backgroundColor: '#F8FAFC',
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    fontSize: 15,
+    color: '#0F172A',
+  },
+  labelRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 7,
+  },
+  countBadgeMuted: {
+    fontSize: 11.5,
+    fontWeight: '600',
+    color: '#94A3B8',
+  },
+  countBadgeError: {
+    fontSize: 11.5,
+    fontWeight: '600',
+    color: '#DC2626',
+  },
+  countBadgeSuccess: {
+    fontSize: 11.5,
+    fontWeight: '600',
+    color: '#16A34A',
+  },
+  inputWrap: {
+    minHeight: 48,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: '#E2E8F0',
+    backgroundColor: '#F8FAFC',
+    paddingHorizontal: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  inputInner: {
+    flex: 1,
+    paddingVertical: 11,
+    fontSize: 15,
+    color: '#0F172A',
+  },
+  inputSuccess: {
+    borderColor: '#86EFAC',
+  },
+  multilineInput: {
+    minHeight: 96,
+    paddingTop: 12,
+    lineHeight: 21,
+  },
+  inputError: {
+    borderColor: '#EF4444',
+    backgroundColor: '#FEF2F2',
+  },
+  inputWrapError: {
+    borderColor: '#EF4444',
+    backgroundColor: '#FEF2F2',
+  },
+  helperText: {
+    fontSize: 12,
+    color: '#64748B',
+    marginTop: 5,
+    lineHeight: 17,
+  },
+  errorText: {
+    fontSize: 12.5,
+    color: '#DC2626',
+    fontWeight: '500',
+    marginTop: 5,
+  },
+  genderRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  genderPill: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: '#E2E8F0',
+    backgroundColor: '#F8FAFC',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+  },
+  genderPillSelected: {
+    borderColor: '#6D28D9',
+    backgroundColor: '#F5F3FF',
+  },
+  genderPillText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#475569',
+  },
+  genderPillTextSelected: {
+    color: '#6D28D9',
+  },
+  actionsRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  cancelBtn: {
+    flex: 1,
+    minHeight: 50,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: '#CBD5E1',
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cancelBtnText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#475569',
+  },
+  saveBtn: {
+    flex: 1.4,
+    minHeight: 50,
+    borderRadius: 14,
+    backgroundColor: '#6D28D9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveBtnDisabled: {
+    opacity: 0.7,
+  },
+  saveBtnText: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+});

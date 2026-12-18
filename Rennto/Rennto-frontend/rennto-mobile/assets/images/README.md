@@ -1,0 +1,1 @@
+Add `logo.png`, onboarding images and tenant/owner role illustrations here. Image files are intentionally not fabricated; use approved Rennto brand assets.

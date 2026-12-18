@@ -1,0 +1,417 @@
+/* RegisterScreen.css - Tailwind CSS Stylesheet for Rennto Owner Registration Flow */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Screen Container */
+  .register-screen {
+    @apply flex-1 bg-[#F8F9FE];
+  }
+
+  /* Safe Area / Header */
+  .register-header {
+    @apply flex-row items-center justify-between px-4 pt-3 pb-3.5 bg-[#F8F9FE];
+  }
+
+  .header-left {
+    @apply flex-row items-center flex-1 pr-2.5;
+  }
+
+  .header-back-btn {
+    @apply w-10 h-10 rounded-full items-center justify-center mr-2.5 active:opacity-70;
+  }
+
+  .header-title-wrap {
+    @apply flex-1;
+  }
+
+  .header-title {
+    @apply text-[22px] font-extrabold text-[#1E2448] tracking-tight;
+  }
+
+  .header-subtitle {
+    @apply text-[13px] text-[#8E95A5] mt-0.5 font-normal;
+  }
+
+  /* Top Right Logo Card */
+  .header-logo-card {
+    @apply w-12 h-12 bg-white rounded-xl border border-[#EEF0F8] items-center justify-center shadow-sm;
+  }
+
+  .logo-text {
+    @apply text-[9px] font-extrabold text-[#8B5CF6] mt-0.5 tracking-tight;
+  }
+
+  /* Stepper Progress Bar */
+  .stepper-card {
+    @apply bg-white mx-4 mt-1 mb-4 rounded-2xl border border-[#EEF0F8] px-7 py-3.5 flex-row items-center justify-between shadow-sm;
+  }
+
+  .step-node {
+    @apply items-center min-w-[70px];
+  }
+
+  .step-circle-active {
+    @apply w-11 h-11 rounded-full bg-[#7C3AED] items-center justify-center shadow-md;
+  }
+
+  .step-circle-completed {
+    @apply w-11 h-11 rounded-full bg-[#10B981] items-center justify-center shadow-md;
+  }
+
+  .step-circle-blue {
+    @apply w-11 h-11 rounded-full bg-[#2563EB] items-center justify-center shadow-md;
+  }
+
+  .step-circle-inactive {
+    @apply w-11 h-11 rounded-full bg-[#E2E8F0] items-center justify-center;
+  }
+
+  .step-label-active {
+    @apply text-xs font-bold text-[#7C3AED] mt-1.5;
+  }
+
+  .step-label-success {
+    @apply text-xs font-bold text-[#10B981] mt-1.5;
+  }
+
+  .step-label-blue {
+    @apply text-xs font-bold text-[#2563EB] mt-1.5;
+  }
+
+  .step-label-inactive {
+    @apply text-xs font-medium text-[#94A3B8] mt-1.5;
+  }
+
+  .stepper-divider {
+    @apply flex-1 h-[1.5px] bg-[#E2E8F0] mx-2.5 -mt-5;
+  }
+
+  .stepper-divider-completed {
+    @apply flex-1 h-[1.5px] bg-[#10B981] mx-2.5 -mt-5;
+  }
+
+  /* Form Section Cards */
+  .form-card {
+    @apply bg-white mx-4 mb-4 rounded-2xl border border-[#EEF0F8] p-4 shadow-sm;
+  }
+
+  .card-header {
+    @apply flex-row items-center mb-3.5;
+  }
+
+  .card-icon-box {
+    @apply w-10 h-10 rounded-xl bg-[#F5F3FF] items-center justify-center mr-3;
+  }
+
+  .card-title {
+    @apply text-[17px] font-bold text-[#1E2448];
+  }
+
+  .card-subtitle {
+    @apply text-[13px] text-[#8E95A5] mt-0.5;
+  }
+
+  /* Form Fields */
+  .field-group {
+    @apply mb-3.5;
+  }
+
+  .field-label {
+    @apply text-[14px] font-bold text-[#1E2448] mb-2;
+  }
+
+  .required-star {
+    @apply text-[#EF4444];
+  }
+
+  .input-container {
+    @apply flex-row items-center h-[52px] bg-white rounded-xl border border-[#EDE9FE] px-2.5 focus:border-[#7C3AED];
+  }
+
+  .field-icon-box {
+    @apply w-8 h-8 rounded-lg bg-[#FAF5FF] items-center justify-center mr-2.5;
+  }
+
+  .text-input {
+    @apply flex-1 text-[15px] text-[#1E2448] font-normal;
+  }
+
+  .dropdown-container {
+    @apply flex-row items-center h-[52px] bg-white rounded-xl border border-[#EDE9FE] px-2.5 active:bg-[#FAF5FF];
+  }
+
+  .dropdown-value-selected {
+    @apply flex-1 text-[15px] text-[#1E2448] font-medium;
+  }
+
+  .dropdown-value-placeholder {
+    @apply flex-1 text-[15px] text-[#64748B] font-normal;
+  }
+
+  /* Location Input Box */
+  .location-input-container {
+    @apply flex-row items-center h-[52px] bg-white rounded-xl border border-[#EDE9FE] px-2.5;
+  }
+
+  .location-btn {
+    @apply p-1.5 ml-1 active:opacity-75;
+  }
+
+  /* Facilities Section */
+  .facility-add-row {
+    @apply flex-row items-center gap-2.5;
+  }
+
+  .facility-input {
+    @apply flex-1 h-[52px] bg-white rounded-xl border border-[#EDE9FE] px-3.5 text-[15px];
+  }
+
+  .facility-plus-btn {
+    @apply w-[52px] h-[52px] bg-[#7C3AED] rounded-xl items-center justify-center active:bg-[#6D28D9];
+  }
+
+  .facilities-wrap {
+    @apply flex-row flex-wrap gap-2 mt-3;
+  }
+
+  .facility-chip {
+    @apply rounded-full px-3.5 py-1.5 bg-slate-50 border border-[#EEF0F8] active:bg-[#F5F3FF];
+  }
+
+  .facility-chip-selected {
+    @apply bg-[#F5F3FF] border-[#7C3AED];
+  }
+
+  .facility-chip-text {
+    @apply text-[13px] font-medium text-[#1E2448];
+  }
+
+  .facility-chip-text-selected {
+    @apply font-bold text-[#7C3AED];
+  }
+
+  /* Basic Rent / Amount Field */
+  .rent-container {
+    @apply mx-4 mb-4;
+  }
+
+  .rent-input-box {
+    @apply flex-row items-center h-[52px] bg-white rounded-xl border border-[#EDE9FE] px-3.5;
+  }
+
+  .rent-currency {
+    @apply text-[17px] font-bold text-[#7C3AED] mr-2.5;
+  }
+
+  .rent-text {
+    @apply flex-1 text-[16px] font-semibold text-[#1E2448];
+  }
+
+  /* Upload Dashed Boxes */
+  .dashed-upload-box {
+    @apply border-[1.5px] border-dashed border-[#DDD6FE] rounded-2xl bg-[#FAF5FF] py-6 items-center justify-center active:bg-[#F5F3FF];
+  }
+
+  .upload-circle-badge {
+    @apply w-14 h-14 rounded-full bg-[#F5F3FF] items-center justify-center mb-2.5;
+  }
+
+  .upload-title {
+    @apply text-[15px] font-bold text-[#1E2448];
+  }
+
+  .upload-sub-1 {
+    @apply text-[12px] text-[#8E95A5] mt-1;
+  }
+
+  .upload-sub-2 {
+    @apply text-[11px] text-[#A0AEC0] mt-0.5;
+  }
+
+  /* Uploaded Cover Preview */
+  .cover-preview {
+    @apply rounded-2xl overflow-hidden h-44 bg-slate-900 relative;
+  }
+
+  .cover-overlay-bar {
+    @apply absolute bottom-0 left-0 right-0 h-11 bg-slate-900/75 flex-row items-center justify-between px-3;
+  }
+
+  .cover-status {
+    @apply flex-row items-center;
+  }
+
+  .cover-status-text {
+    @apply text-[13px] font-semibold text-white ml-1.5;
+  }
+
+  .cover-change-btn {
+    @apply flex-row items-center bg-white/20 rounded-full px-2.5 py-1;
+  }
+
+  .cover-change-text {
+    @apply text-[12px] font-semibold text-white ml-1;
+  }
+
+  /* Property Gallery Thumbnails */
+  .gallery-badge {
+    @apply bg-[#7C3AED] px-2.5 py-0.5 rounded-full;
+  }
+
+  .gallery-badge-text {
+    @apply text-white text-[12px] font-bold;
+  }
+
+  .gallery-grid {
+    @apply flex-row flex-wrap gap-3 mt-3.5;
+  }
+
+  .gallery-thumb-item {
+    @apply w-20 h-20 rounded-xl overflow-hidden relative bg-[#F5F3FF];
+  }
+
+  .gallery-index-tag {
+    @apply absolute bottom-1 left-1 bg-black/60 rounded px-1.5 py-0.5;
+  }
+
+  .gallery-index-text {
+    @apply text-white text-[10px] font-bold;
+  }
+
+  .gallery-del-btn {
+    @apply absolute top-1 right-1 w-5 h-5 rounded-full bg-[#EF4444] items-center justify-center;
+  }
+
+  .add-more-box {
+    @apply w-20 h-20 rounded-xl border-[1.5px] border-dashed border-[#DDD6FE] bg-[#FAF5FF] items-center justify-center active:bg-[#F5F3FF];
+  }
+
+  .add-more-label {
+    @apply text-[11px] font-bold text-[#7C3AED] mt-0.5;
+  }
+
+  /* Secure Registration Banner */
+  .secure-banner {
+    @apply flex-row items-center bg-[#F7F5FE] rounded-2xl border border-[#EDE9FE] p-3.5 mt-2;
+  }
+
+  .secure-badge-circle {
+    @apply w-11 h-11 rounded-full bg-[#8B5CF6] items-center justify-center mr-3.5;
+  }
+
+  .secure-title {
+    @apply text-[15px] font-bold text-[#1E2448];
+  }
+
+  .secure-description {
+    @apply text-[13px] text-[#64748B] mt-0.5 leading-snug;
+  }
+
+  /* Floor Details (Image 5) */
+  .floor-add-row {
+    @apply flex-row items-center mt-1 gap-2.5;
+  }
+
+  .layout-config-card {
+    @apply bg-white mx-4 mb-4 rounded-3xl border border-[#EEF0F8] p-5 items-center shadow-sm;
+  }
+
+  .layout-floors-title {
+    @apply text-[18px] font-extrabold text-[#7C3AED];
+  }
+
+  .open-layout-btn {
+    @apply w-full h-[50px] bg-[#7C3AED] rounded-2xl flex-row items-center justify-center active:bg-[#6D28D9];
+  }
+
+  .stats-row {
+    @apply flex-row gap-3 mx-4 mb-4;
+  }
+
+  .stat-card {
+    @apply flex-1 bg-white rounded-2xl border border-[#EEF0F8] p-3.5 flex-row items-center shadow-sm;
+  }
+
+  /* Floor Layout Editor Sheet (Image 2) */
+  .editor-sheet {
+    @apply bg-white rounded-t-3xl px-5 pt-4 pb-8 max-h-[90%];
+  }
+
+  .floors-grid {
+    @apply flex-row flex-wrap gap-2.5 pb-4;
+  }
+
+  .floor-select-card {
+    @apply w-[31%] h-20 rounded-2xl border-[1.5px] border-[#EEF0F8] bg-white p-2 items-center justify-center relative;
+  }
+
+  .floor-delete-btn {
+    @apply absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#EF4444] items-center justify-center z-10 active:opacity-70;
+  }
+
+  .floor-select-card-active {
+    @apply border-[#7C3AED] bg-[#FAF5FF];
+  }
+
+  .room-summary-banner {
+    @apply bg-[#F5F3FF] rounded-2xl py-3 items-center justify-center my-3.5 border border-[#EDE9FE];
+  }
+
+  .rooms-grid {
+    @apply flex-row flex-wrap gap-2.5 pb-4;
+  }
+
+  .room-card {
+    @apply w-[31%] h-20 rounded-2xl border border-[#EEF0F8] bg-white items-center justify-center p-2 shadow-sm relative;
+  }
+
+  /* Room Sharing Modal */
+  .sharing-modal-card {
+    @apply w-full bg-white rounded-3xl p-6 shadow-xl;
+  }
+
+  .sharing-modal-title {
+    @apply text-[18px] font-extrabold text-[#1E2448] text-center mb-4;
+  }
+
+  /* Account Under Review (Image 1) */
+  .review-screen {
+    @apply flex-1 bg-white items-center justify-center px-6;
+  }
+
+  .review-title {
+    @apply text-2xl font-extrabold text-[#1E2448] text-center mb-2;
+  }
+
+  .review-subtitle {
+    @apply text-[14px] text-[#8E95A5] text-center mb-7;
+  }
+
+  .timer-pill {
+    @apply bg-[#E0F2FE] rounded-2xl py-3.5 px-7 mb-7 items-center justify-center;
+  }
+
+  .timer-text {
+    @apply text-[22px] font-extrabold text-[#0284C7] tracking-wider;
+  }
+
+  .live-status {
+    @apply flex-row items-center justify-center gap-2;
+  }
+
+  /* Bottom Actions Footer */
+  .bottom-footer {
+    @apply bg-[#F8F9FE] px-4 pt-2.5 pb-4 border-t border-[#F1F5F9];
+  }
+
+  .btn-back {
+    @apply flex-1 h-[50px] bg-white border-[1.5px] border-[#8B5CF6] rounded-2xl flex-row items-center justify-center mr-1.5 active:bg-[#F5F3FF];
+  }
+
+  .btn-next {
+    @apply flex-1 h-[50px] bg-[#7C3AED] rounded-2xl flex-row items-center justify-center ml-1.5 shadow-md active:bg-[#6D28D9];
+  }
+}

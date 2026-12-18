@@ -1,0 +1,1 @@
+Place Rennto fonts assets here. Keep shared assets at this root level so Tenant and Owner screens can reuse them.

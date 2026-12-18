@@ -1,0 +1,196 @@
+{
+  "navigationLabels": {
+    "skip": "Skip",
+    "next": "Next",
+    "getStarted": "Get Started",
+    "continue": "Continue",
+    "back": "Back"
+  },
+  "generalOnboarding": [
+    {
+      "id": "slide-stay-smart",
+      "order": 0,
+      "title": "Stay Smart.",
+      "subtitle": "Digitize buildings, rooms, and payments — all in one powerful platform.",
+      "badge": "DIGITIZE",
+      "imageKey": "stay_smart",
+      "iconName": "home-city-outline",
+      "highlightPoints": [
+        "Complete building & space digitization",
+        "Instant real-time room availability",
+        "Transparent pricing with zero hidden fees"
+      ]
+    },
+    {
+      "id": "slide-stay-control",
+      "order": 1,
+      "title": "Stay in Control.",
+      "subtitle": "Manage floors, rent, and expenses with real-time digital oversight.",
+      "badge": "OVERSIGHT",
+      "imageKey": "stay_in_control",
+      "iconName": "chart-box-outline",
+      "highlightPoints": [
+        "Floor-by-floor occupancy analytics",
+        "Automated rent invoice generation",
+        "Operational expense tracking"
+      ]
+    },
+    {
+      "id": "slide-stay-connected",
+      "order": 2,
+      "title": "Stay Connected.",
+      "subtitle": "Direct communication between owners and tenants.",
+      "badge": "COMMUNITY",
+      "imageKey": "stay_connected",
+      "iconName": "message-processing-outline",
+      "highlightPoints": [
+        "Direct chat with property owners",
+        "One-click maintenance ticketing",
+        "Official platform announcements"
+      ]
+    }
+  ],
+  "roleSelection": {
+    "hero": {
+      "eyebrow": "WELCOME TO RENNTO",
+      "headlineLine1": "Find your",
+      "headlineLine2": "Perfect Stay",
+      "description": "Whether you are looking for a verified home or managing high-yield properties, Rennto powers your seamless rental journey.",
+      "bottomCardBadge": "GET STARTED",
+      "bottomCardSubtitle": "Choose your workspace role to begin your tailored experience",
+      "trustFooter": "100% Verified Properties & Secure Digital Tenancy"
+    },
+    "roles": [
+      {
+        "id": "role-owner",
+        "role": "owner",
+        "title": "Continue as Owner",
+        "description": "Manage properties, floors, rooms, KYC, and automated rent collection.",
+        "icon": "shield-home",
+        "gradientColors": [
+          "#4A00E0",
+          "#8E2DE2",
+          "#6A5ACD"
+        ],
+        "targetScreen": "OwnerOnboarding",
+        "features": [
+          "Multi-property hierarchy management",
+          "Automated rent collection & reminders",
+          "Digital lease agreements & KYC"
+        ]
+      },
+      {
+        "id": "role-tenant",
+        "role": "tenant",
+        "title": "Continue as Tenant",
+        "description": "Discover verified spaces, digital rent payments, and instant requests.",
+        "icon": "account",
+        "gradientColors": [
+          "#4A00E0",
+          "#8E2DE2",
+          "#6A5ACD"
+        ],
+        "targetScreen": "TenantOnboarding",
+        "features": [
+          "Verified listings & instant bookings",
+          "One-click UPI & Card rent payments",
+          "Direct maintenance request tracking"
+        ]
+      }
+    ]
+  },
+  "tenantOnboarding": [
+    {
+      "id": "tenant-step-1",
+      "order": 0,
+      "title": "Smart Space Discovery",
+      "subtitle": "Explore verified apartments, rooms, and hostels with transparent prices, 360 amenities, and instant room availability.",
+      "badge": "EXPLORE",
+      "imageKey": "stay_smart",
+      "iconName": "compass-outline",
+      "highlightPoints": [
+        "Curated listings with physical verification",
+        "Filter by rent, room type, and amenities",
+        "Explore interactive floor and room maps"
+      ],
+      "ctaLabel": "Next Step"
+    },
+    {
+      "id": "tenant-step-2",
+      "order": 1,
+      "title": "Paperless Applications",
+      "subtitle": "Submit KYC documents once, secure your space with token payments, and sign digital rental agreements in seconds.",
+      "badge": "VERIFIED",
+      "imageKey": "stay_in_control",
+      "iconName": "file-certificate-outline",
+      "highlightPoints": [
+        "Safe digital identity & KYC verification",
+        "Legally compliant digital agreements",
+        "Encrypted deposit tracking"
+      ],
+      "ctaLabel": "Next Step"
+    },
+    {
+      "id": "tenant-step-3",
+      "order": 2,
+      "title": "Effortless Stay & Payments",
+      "subtitle": "Pay monthly rent with 1-click UPI or Card, log maintenance requests, and chat directly with property managers.",
+      "badge": "SMART LIVING",
+      "imageKey": "stay_connected",
+      "iconName": "wallet-outline",
+      "highlightPoints": [
+        "Instant digital payment receipts",
+        "Real-time maintenance ticket updates",
+        "Direct communication with owners"
+      ],
+      "ctaLabel": "Get Started as Tenant"
+    }
+  ],
+  "ownerOnboarding": [
+    {
+      "id": "owner-step-1",
+      "order": 0,
+      "title": "Digitize Your Portfolio",
+      "subtitle": "Set up properties hierarchically: buildings, floors, rooms, and beds with custom rent tariffs and deposit rules.",
+      "badge": "PORTFOLIO",
+      "imageKey": "stay_smart",
+      "iconName": "office-building-cog",
+      "highlightPoints": [
+        "Hierarchical building, floor & bed mapping",
+        "Custom pricing rules and deposit policies",
+        "Live occupancy & vacancy tracking"
+      ],
+      "ctaLabel": "Next Step"
+    },
+    {
+      "id": "owner-step-2",
+      "order": 1,
+      "title": "Tenant KYC & Digital Leases",
+      "subtitle": "Screen applications, verify tenant identities, and issue digital lease contracts automatically.",
+      "badge": "GOVERNANCE",
+      "imageKey": "stay_in_control",
+      "iconName": "shield-check-outline",
+      "highlightPoints": [
+        "Structured identity check workflows",
+        "Standardized digital tenancy agreements",
+        "Comprehensive applicant records"
+      ],
+      "ctaLabel": "Next Step"
+    },
+    {
+      "id": "owner-step-3",
+      "order": 2,
+      "title": "Automated Collections & Ops",
+      "subtitle": "Collect rent automatically, generate GST invoices, dispatch work orders to technicians, and track real-time occupancy.",
+      "badge": "OPERATIONS",
+      "imageKey": "stay_connected",
+      "iconName": "chart-timeline-variant-shimmer",
+      "highlightPoints": [
+        "Automated rent invoice generation",
+        "Integrated technician work order management",
+        "Financial & occupancy performance reports"
+      ],
+      "ctaLabel": "Get Started as Owner"
+    }
+  ]
+}

@@ -1,0 +1,3334 @@
+openapi: 3.0.3
+info:
+  title: Rennto Platform API
+  version: 1.0.0
+  description: Domain-Driven Design Modular Monolith REST Backend for Owner, Tenant,
+    and Multi-Property Operations.
+paths:
+  /api/auth/check:
+    get:
+      operationId: api_auth_check_retrieve
+      description: Check whether a user with given mobile is already registered.
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckUserRequest'
+          description: ''
+    post:
+      operationId: api_auth_check_create
+      description: Check whether a user with given mobile is already registered.
+      summary: Check User Registration Status
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckUserRequest'
+          description: ''
+  /api/auth/check/:
+    get:
+      operationId: api_auth_check_retrieve_2
+      description: Check whether a user with given mobile is already registered.
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckUserRequest'
+          description: ''
+    post:
+      operationId: api_auth_check_create_2
+      description: Check whether a user with given mobile is already registered.
+      summary: Check User Registration Status
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckUserRequest'
+          description: ''
+  /api/auth/login:
+    post:
+      operationId: api_auth_login_create
+      description: Authenticate user with mobile number and password or OTP.
+      summary: User Login
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginRequest'
+          description: ''
+  /api/auth/login/:
+    post:
+      operationId: api_auth_login_create_2
+      description: Authenticate user with mobile number and password or OTP.
+      summary: User Login
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginRequest'
+          description: ''
+  /api/auth/logout:
+    post:
+      operationId: api_auth_logout_create
+      description: Invalidate session and blacklist refresh token.
+      summary: User Logout
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutRequest'
+          description: ''
+  /api/auth/logout/:
+    post:
+      operationId: api_auth_logout_create_2
+      description: Invalidate session and blacklist refresh token.
+      summary: User Logout
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutRequest'
+          description: ''
+  /api/auth/otp/send:
+    post:
+      operationId: api_auth_otp_send_create
+      description: Request an OTP for Registration, Login, or Verification with rate
+        limit protection.
+      summary: Send OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRequest'
+          description: ''
+  /api/auth/otp/send/:
+    post:
+      operationId: api_auth_otp_send_create_2
+      description: Request an OTP for Registration, Login, or Verification with rate
+        limit protection.
+      summary: Send OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRequest'
+          description: ''
+  /api/auth/otp/verify:
+    post:
+      operationId: api_auth_otp_verify_create
+      description: Verify OTP code, mark mobile/profile verified, and return JWT token
+        pair.
+      summary: Verify OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRequest'
+          description: ''
+  /api/auth/otp/verify/:
+    post:
+      operationId: api_auth_otp_verify_create_2
+      description: Verify OTP code, mark mobile/profile verified, and return JWT token
+        pair.
+      summary: Verify OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRequest'
+          description: ''
+  /api/auth/register:
+    post:
+      operationId: api_auth_register_create
+      description: Register a new Owner or Tenant with mobile, email, and password.
+        Routes via strategy dictionary.
+      summary: User Registration
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterRequest'
+          description: ''
+  /api/auth/register/:
+    post:
+      operationId: api_auth_register_create_2
+      description: Register a new Owner or Tenant with mobile, email, and password.
+        Routes via strategy dictionary.
+      summary: User Registration
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterRequest'
+          description: ''
+  /api/auth/request-otp:
+    post:
+      operationId: api_auth_request_otp_create
+      description: Request an OTP for Registration, Login, or Verification with rate
+        limit protection.
+      summary: Send OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRequest'
+          description: ''
+  /api/auth/request-otp/:
+    post:
+      operationId: api_auth_request_otp_create_2
+      description: Request an OTP for Registration, Login, or Verification with rate
+        limit protection.
+      summary: Send OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRequest'
+          description: ''
+  /api/auth/token/refresh:
+    post:
+      operationId: api_auth_token_refresh_create
+      description: Rotate refresh token and issue new access & refresh tokens.
+      summary: Refresh JWT Token
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefreshRequest'
+          description: ''
+  /api/auth/token/refresh/:
+    post:
+      operationId: api_auth_token_refresh_create_2
+      description: Rotate refresh token and issue new access & refresh tokens.
+      summary: Refresh JWT Token
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefreshRequest'
+          description: ''
+  /api/auth/verify-otp:
+    post:
+      operationId: api_auth_verify_otp_create
+      description: Verify OTP code, mark mobile/profile verified, and return JWT token
+        pair.
+      summary: Verify OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRequest'
+          description: ''
+  /api/auth/verify-otp/:
+    post:
+      operationId: api_auth_verify_otp_create_2
+      description: Verify OTP code, mark mobile/profile verified, and return JWT token
+        pair.
+      summary: Verify OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRequest'
+          description: ''
+  /api/owner_data/{phone}:
+    get:
+      operationId: api_owner_data_retrieve
+      description: |-
+        GET /api/owner_data/<phone>/
+        Supplies existing mobile application with exact multi-step owner & property structure.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/owner_data/{phone}/:
+    get:
+      operationId: api_owner_data_retrieve_2
+      description: |-
+        GET /api/owner_data/<phone>/
+        Supplies existing mobile application with exact multi-step owner & property structure.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/owner_profile_update/{phone}:
+    post:
+      operationId: api_owner_profile_update_create
+      description: |-
+        PUT / POST /api/owner_profile_update/<phone>/
+        Accepts JSON or Multipart Form data from OwnerEditProfileScreen and useOwnerAccount.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_owner_profile_update_update
+      description: |-
+        PUT / POST /api/owner_profile_update/<phone>/
+        Accepts JSON or Multipart Form data from OwnerEditProfileScreen and useOwnerAccount.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/owner_profile_update/{phone}/:
+    post:
+      operationId: api_owner_profile_update_create_2
+      description: |-
+        PUT / POST /api/owner_profile_update/<phone>/
+        Accepts JSON or Multipart Form data from OwnerEditProfileScreen and useOwnerAccount.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_owner_profile_update_update_2
+      description: |-
+        PUT / POST /api/owner_profile_update/<phone>/
+        Accepts JSON or Multipart Form data from OwnerEditProfileScreen and useOwnerAccount.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/owners/me:
+    get:
+      operationId: api_owners_me_retrieve
+      description: GET, PATCH /owners/me - Owner profile management.
+      summary: Get Owner Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerProfile'
+          description: ''
+    patch:
+      operationId: api_owners_me_partial_update
+      description: GET, PATCH /owners/me - Owner profile management.
+      summary: Update Owner Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerProfile'
+          description: ''
+  /api/owners/me/:
+    get:
+      operationId: api_owners_me_retrieve_2
+      description: GET, PATCH /owners/me - Owner profile management.
+      summary: Get Owner Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerProfile'
+          description: ''
+    patch:
+      operationId: api_owners_me_partial_update_2
+      description: GET, PATCH /owners/me - Owner profile management.
+      summary: Update Owner Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerProfile'
+          description: ''
+  /api/owners/me/properties:
+    get:
+      operationId: api_owners_me_properties_list
+      description: Fetch paginated list of properties belonging to current authenticated
+        owner.
+      summary: List Owner Properties
+      parameters:
+      - in: query
+        name: city
+        schema:
+          type: string
+        description: Filter by city name
+      - in: query
+        name: order
+        schema:
+          type: string
+        description: Sort order ('asc' or 'desc')
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: 0-indexed page number
+      - in: query
+        name: propertyType
+        schema:
+          type: string
+        description: Filter by property type (e.g. PG, APARTMENT)
+      - in: query
+        name: size
+        schema:
+          type: integer
+        description: Page size (default 20, max 100)
+      - in: query
+        name: sortBy
+        schema:
+          type: string
+        description: Sort field (created_at, name, city)
+      - in: query
+        name: status
+        schema:
+          type: string
+        description: Filter by status (e.g. DRAFT, ACTIVE)
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPropertyResponseList'
+          description: ''
+  /api/owners/me/properties/:
+    get:
+      operationId: api_owners_me_properties_list_2
+      description: Fetch paginated list of properties belonging to current authenticated
+        owner.
+      summary: List Owner Properties
+      parameters:
+      - in: query
+        name: city
+        schema:
+          type: string
+        description: Filter by city name
+      - in: query
+        name: order
+        schema:
+          type: string
+        description: Sort order ('asc' or 'desc')
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: 0-indexed page number
+      - in: query
+        name: propertyType
+        schema:
+          type: string
+        description: Filter by property type (e.g. PG, APARTMENT)
+      - in: query
+        name: size
+        schema:
+          type: integer
+        description: Page size (default 20, max 100)
+      - in: query
+        name: sortBy
+        schema:
+          type: string
+        description: Sort field (created_at, name, city)
+      - in: query
+        name: status
+        schema:
+          type: string
+        description: Filter by status (e.g. DRAFT, ACTIVE)
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPropertyResponseList'
+          description: ''
+  /api/users/me:
+    get:
+      operationId: api_users_me_retrieve
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Get User Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUserRequest'
+          description: ''
+    patch:
+      operationId: api_users_me_partial_update
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Update User Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUserRequest'
+          description: ''
+    delete:
+      operationId: api_users_me_destroy
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Deactivate User Account
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/users/me/:
+    get:
+      operationId: api_users_me_retrieve_2
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Get User Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUserRequest'
+          description: ''
+    patch:
+      operationId: api_users_me_partial_update_2
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Update User Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUserRequest'
+          description: ''
+    delete:
+      operationId: api_users_me_destroy_2
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Deactivate User Account
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/users/me/sessions:
+    get:
+      operationId: api_users_me_sessions_list
+      description: GET /users/me/sessions - List active sessions for user.
+      summary: List User Sessions
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserSessionResponse'
+          description: ''
+  /api/users/me/sessions/:
+    get:
+      operationId: api_users_me_sessions_list_2
+      description: GET /users/me/sessions - List active sessions for user.
+      summary: List User Sessions
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserSessionResponse'
+          description: ''
+  /api/users/me/sessions/{session_id}:
+    delete:
+      operationId: api_users_me_sessions_destroy
+      description: DELETE /users/me/sessions/{sessionId} - Terminate a specific session.
+      summary: Terminate User Session
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TerminateSessionResponse'
+          description: ''
+  /api/users/me/sessions/{session_id}/:
+    delete:
+      operationId: api_users_me_sessions_destroy_2
+      description: DELETE /users/me/sessions/{sessionId} - Terminate a specific session.
+      summary: Terminate User Session
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TerminateSessionResponse'
+          description: ''
+  /api/v1/auth/check:
+    get:
+      operationId: api_v1_auth_check_retrieve
+      description: Check whether a user with given mobile is already registered.
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckUserRequest'
+          description: ''
+    post:
+      operationId: api_v1_auth_check_create
+      description: Check whether a user with given mobile is already registered.
+      summary: Check User Registration Status
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckUserRequest'
+          description: ''
+  /api/v1/auth/check/:
+    get:
+      operationId: api_v1_auth_check_retrieve_2
+      description: Check whether a user with given mobile is already registered.
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckUserRequest'
+          description: ''
+    post:
+      operationId: api_v1_auth_check_create_2
+      description: Check whether a user with given mobile is already registered.
+      summary: Check User Registration Status
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckUserRequest'
+          description: ''
+  /api/v1/auth/login:
+    post:
+      operationId: api_v1_auth_login_create
+      description: Authenticate user with mobile number and password or OTP.
+      summary: User Login
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginRequest'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: api_v1_auth_login_create_2
+      description: Authenticate user with mobile number and password or OTP.
+      summary: User Login
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginRequest'
+          description: ''
+  /api/v1/auth/logout:
+    post:
+      operationId: api_v1_auth_logout_create
+      description: Invalidate session and blacklist refresh token.
+      summary: User Logout
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutRequest'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: api_v1_auth_logout_create_2
+      description: Invalidate session and blacklist refresh token.
+      summary: User Logout
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LogoutRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutRequest'
+          description: ''
+  /api/v1/auth/otp/send:
+    post:
+      operationId: api_v1_auth_otp_send_create
+      description: Request an OTP for Registration, Login, or Verification with rate
+        limit protection.
+      summary: Send OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRequest'
+          description: ''
+  /api/v1/auth/otp/send/:
+    post:
+      operationId: api_v1_auth_otp_send_create_2
+      description: Request an OTP for Registration, Login, or Verification with rate
+        limit protection.
+      summary: Send OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRequest'
+          description: ''
+  /api/v1/auth/otp/verify:
+    post:
+      operationId: api_v1_auth_otp_verify_create
+      description: Verify OTP code, mark mobile/profile verified, and return JWT token
+        pair.
+      summary: Verify OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRequest'
+          description: ''
+  /api/v1/auth/otp/verify/:
+    post:
+      operationId: api_v1_auth_otp_verify_create_2
+      description: Verify OTP code, mark mobile/profile verified, and return JWT token
+        pair.
+      summary: Verify OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRequest'
+          description: ''
+  /api/v1/auth/register:
+    post:
+      operationId: api_v1_auth_register_create
+      description: Register a new Owner or Tenant with mobile, email, and password.
+        Routes via strategy dictionary.
+      summary: User Registration
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterRequest'
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: api_v1_auth_register_create_2
+      description: Register a new Owner or Tenant with mobile, email, and password.
+        Routes via strategy dictionary.
+      summary: User Registration
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterRequest'
+          description: ''
+  /api/v1/auth/request-otp:
+    post:
+      operationId: api_v1_auth_request_otp_create
+      description: Request an OTP for Registration, Login, or Verification with rate
+        limit protection.
+      summary: Send OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRequest'
+          description: ''
+  /api/v1/auth/request-otp/:
+    post:
+      operationId: api_v1_auth_request_otp_create_2
+      description: Request an OTP for Registration, Login, or Verification with rate
+        limit protection.
+      summary: Send OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRequest'
+          description: ''
+  /api/v1/auth/token/refresh:
+    post:
+      operationId: api_v1_auth_token_refresh_create
+      description: Rotate refresh token and issue new access & refresh tokens.
+      summary: Refresh JWT Token
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefreshRequest'
+          description: ''
+  /api/v1/auth/token/refresh/:
+    post:
+      operationId: api_v1_auth_token_refresh_create_2
+      description: Rotate refresh token and issue new access & refresh tokens.
+      summary: Refresh JWT Token
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefreshRequest'
+          description: ''
+  /api/v1/auth/verify-otp:
+    post:
+      operationId: api_v1_auth_verify_otp_create
+      description: Verify OTP code, mark mobile/profile verified, and return JWT token
+        pair.
+      summary: Verify OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRequest'
+          description: ''
+  /api/v1/auth/verify-otp/:
+    post:
+      operationId: api_v1_auth_verify_otp_create_2
+      description: Verify OTP code, mark mobile/profile verified, and return JWT token
+        pair.
+      summary: Verify OTP
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequestRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRequest'
+          description: ''
+  /api/v1/health:
+    get:
+      operationId: api_v1_health_retrieve
+      description: Returns liveness status and database connectivity.
+      summary: Service Health Check
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+          description: ''
+  /api/v1/owner_data/{phone}:
+    get:
+      operationId: api_v1_owner_data_retrieve
+      description: |-
+        GET /api/owner_data/<phone>/
+        Supplies existing mobile application with exact multi-step owner & property structure.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/owner_data/{phone}/:
+    get:
+      operationId: api_v1_owner_data_retrieve_2
+      description: |-
+        GET /api/owner_data/<phone>/
+        Supplies existing mobile application with exact multi-step owner & property structure.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/owner_profile_update/{phone}:
+    post:
+      operationId: api_v1_owner_profile_update_create
+      description: |-
+        PUT / POST /api/owner_profile_update/<phone>/
+        Accepts JSON or Multipart Form data from OwnerEditProfileScreen and useOwnerAccount.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_v1_owner_profile_update_update
+      description: |-
+        PUT / POST /api/owner_profile_update/<phone>/
+        Accepts JSON or Multipart Form data from OwnerEditProfileScreen and useOwnerAccount.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/owner_profile_update/{phone}/:
+    post:
+      operationId: api_v1_owner_profile_update_create_2
+      description: |-
+        PUT / POST /api/owner_profile_update/<phone>/
+        Accepts JSON or Multipart Form data from OwnerEditProfileScreen and useOwnerAccount.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_v1_owner_profile_update_update_2
+      description: |-
+        PUT / POST /api/owner_profile_update/<phone>/
+        Accepts JSON or Multipart Form data from OwnerEditProfileScreen and useOwnerAccount.
+      parameters:
+      - in: path
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/owners/me:
+    get:
+      operationId: api_v1_owners_me_retrieve
+      description: GET, PATCH /owners/me - Owner profile management.
+      summary: Get Owner Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerProfile'
+          description: ''
+    patch:
+      operationId: api_v1_owners_me_partial_update
+      description: GET, PATCH /owners/me - Owner profile management.
+      summary: Update Owner Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerProfile'
+          description: ''
+  /api/v1/owners/me/:
+    get:
+      operationId: api_v1_owners_me_retrieve_2
+      description: GET, PATCH /owners/me - Owner profile management.
+      summary: Get Owner Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerProfile'
+          description: ''
+    patch:
+      operationId: api_v1_owners_me_partial_update_2
+      description: GET, PATCH /owners/me - Owner profile management.
+      summary: Update Owner Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateOwnerProfileRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerProfile'
+          description: ''
+  /api/v1/owners/me/properties:
+    get:
+      operationId: api_v1_owners_me_properties_list
+      description: Fetch paginated list of properties belonging to current authenticated
+        owner.
+      summary: List Owner Properties
+      parameters:
+      - in: query
+        name: city
+        schema:
+          type: string
+        description: Filter by city name
+      - in: query
+        name: order
+        schema:
+          type: string
+        description: Sort order ('asc' or 'desc')
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: 0-indexed page number
+      - in: query
+        name: propertyType
+        schema:
+          type: string
+        description: Filter by property type (e.g. PG, APARTMENT)
+      - in: query
+        name: size
+        schema:
+          type: integer
+        description: Page size (default 20, max 100)
+      - in: query
+        name: sortBy
+        schema:
+          type: string
+        description: Sort field (created_at, name, city)
+      - in: query
+        name: status
+        schema:
+          type: string
+        description: Filter by status (e.g. DRAFT, ACTIVE)
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPropertyResponseList'
+          description: ''
+  /api/v1/owners/me/properties/:
+    get:
+      operationId: api_v1_owners_me_properties_list_2
+      description: Fetch paginated list of properties belonging to current authenticated
+        owner.
+      summary: List Owner Properties
+      parameters:
+      - in: query
+        name: city
+        schema:
+          type: string
+        description: Filter by city name
+      - in: query
+        name: order
+        schema:
+          type: string
+        description: Sort order ('asc' or 'desc')
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: 0-indexed page number
+      - in: query
+        name: propertyType
+        schema:
+          type: string
+        description: Filter by property type (e.g. PG, APARTMENT)
+      - in: query
+        name: size
+        schema:
+          type: integer
+        description: Page size (default 20, max 100)
+      - in: query
+        name: sortBy
+        schema:
+          type: string
+        description: Sort field (created_at, name, city)
+      - in: query
+        name: status
+        schema:
+          type: string
+        description: Filter by status (e.g. DRAFT, ACTIVE)
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPropertyResponseList'
+          description: ''
+  /api/v1/properties:
+    post:
+      operationId: api_v1_properties_create
+      description: Create a new property under authenticated owner with human-readable
+        code. Supports Idempotency-Key header.
+      summary: Create Property
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePropertyRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreatePropertyRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreatePropertyRequestRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyResponse'
+          description: ''
+  /api/v1/properties/:
+    post:
+      operationId: api_v1_properties_create_2
+      description: Create a new property under authenticated owner with human-readable
+        code. Supports Idempotency-Key header.
+      summary: Create Property
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePropertyRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreatePropertyRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreatePropertyRequestRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyResponse'
+          description: ''
+  /api/v1/properties/{property_id}:
+    get:
+      operationId: api_v1_properties_retrieve
+      description: Retrieve details of a property owned by the caller.
+      summary: Get Property Details
+      parameters:
+      - in: path
+        name: property_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyResponse'
+          description: ''
+    patch:
+      operationId: api_v1_properties_partial_update
+      description: Update property details (enforces resource ownership).
+      summary: Update Property
+      parameters:
+      - in: path
+        name: property_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdatePropertyRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdatePropertyRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdatePropertyRequestRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyResponse'
+          description: ''
+    delete:
+      operationId: api_v1_properties_destroy
+      description: Delete a property (only allowed while in DRAFT status).
+      summary: Delete Property
+      parameters:
+      - in: path
+        name: property_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/properties/{property_id}/:
+    get:
+      operationId: api_v1_properties_retrieve_2
+      description: Retrieve details of a property owned by the caller.
+      summary: Get Property Details
+      parameters:
+      - in: path
+        name: property_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyResponse'
+          description: ''
+    patch:
+      operationId: api_v1_properties_partial_update_2
+      description: Update property details (enforces resource ownership).
+      summary: Update Property
+      parameters:
+      - in: path
+        name: property_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdatePropertyRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdatePropertyRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdatePropertyRequestRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyResponse'
+          description: ''
+    delete:
+      operationId: api_v1_properties_destroy_2
+      description: Delete a property (only allowed while in DRAFT status).
+      summary: Delete Property
+      parameters:
+      - in: path
+        name: property_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/tenants/me:
+    get:
+      operationId: api_v1_tenants_me_retrieve
+      description: GET, PATCH /tenants/me - Tenant profile management.
+      summary: Get Tenant Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantProfile'
+          description: ''
+    patch:
+      operationId: api_v1_tenants_me_partial_update
+      description: GET, PATCH /tenants/me - Tenant profile management.
+      summary: Update Tenant Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateTenantProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateTenantProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateTenantProfileRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantProfile'
+          description: ''
+  /api/v1/tenants/me/:
+    get:
+      operationId: api_v1_tenants_me_retrieve_2
+      description: GET, PATCH /tenants/me - Tenant profile management.
+      summary: Get Tenant Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantProfile'
+          description: ''
+    patch:
+      operationId: api_v1_tenants_me_partial_update_2
+      description: GET, PATCH /tenants/me - Tenant profile management.
+      summary: Update Tenant Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateTenantProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateTenantProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateTenantProfileRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantProfile'
+          description: ''
+  /api/v1/users/me:
+    get:
+      operationId: api_v1_users_me_retrieve
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Get User Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUserRequest'
+          description: ''
+    patch:
+      operationId: api_v1_users_me_partial_update
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Update User Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUserRequest'
+          description: ''
+    delete:
+      operationId: api_v1_users_me_destroy
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Deactivate User Account
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/users/me/:
+    get:
+      operationId: api_v1_users_me_retrieve_2
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Get User Profile
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUserRequest'
+          description: ''
+    patch:
+      operationId: api_v1_users_me_partial_update_2
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Update User Profile
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUpdateUserRequestRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUserRequest'
+          description: ''
+    delete:
+      operationId: api_v1_users_me_destroy_2
+      description: GET, PATCH, DELETE /users/me - User profile management.
+      summary: Deactivate User Account
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/users/me/sessions:
+    get:
+      operationId: api_v1_users_me_sessions_list
+      description: GET /users/me/sessions - List active sessions for user.
+      summary: List User Sessions
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserSessionResponse'
+          description: ''
+  /api/v1/users/me/sessions/:
+    get:
+      operationId: api_v1_users_me_sessions_list_2
+      description: GET /users/me/sessions - List active sessions for user.
+      summary: List User Sessions
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserSessionResponse'
+          description: ''
+  /api/v1/users/me/sessions/{session_id}:
+    delete:
+      operationId: api_v1_users_me_sessions_destroy
+      description: DELETE /users/me/sessions/{sessionId} - Terminate a specific session.
+      summary: Terminate User Session
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TerminateSessionResponse'
+          description: ''
+  /api/v1/users/me/sessions/{session_id}/:
+    delete:
+      operationId: api_v1_users_me_sessions_destroy_2
+      description: DELETE /users/me/sessions/{sessionId} - Terminate a specific session.
+      summary: Terminate User Session
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TerminateSessionResponse'
+          description: ''
+  /healthhealth:
+    get:
+      operationId: healthhealth_retrieve
+      description: Returns liveness status and database connectivity.
+      summary: Service Health Check
+      tags:
+      - healthhealth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+          description: ''
+components:
+  schemas:
+    AddressRequest:
+      type: object
+      properties:
+        addressLine1:
+          type: string
+          minLength: 1
+          maxLength: 255
+        addressLine2:
+          type: string
+          default: ''
+          maxLength: 255
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        country:
+          type: string
+          minLength: 1
+          default: India
+          maxLength: 100
+        postalCode:
+          type: string
+          minLength: 1
+          maxLength: 20
+      required:
+      - addressLine1
+      - city
+      - postalCode
+      - state
+    CheckUserRequest:
+      type: object
+      description: Checks whether a mobile number or phone is already registered as
+        an Owner or Tenant.
+      properties:
+        mobile:
+          type: string
+          maxLength: 25
+        phone:
+          type: string
+          maxLength: 25
+        role:
+          type: string
+    CheckUserRequestRequest:
+      type: object
+      description: Checks whether a mobile number or phone is already registered as
+        an Owner or Tenant.
+      properties:
+        mobile:
+          type: string
+          minLength: 1
+          maxLength: 25
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 25
+        role:
+          type: string
+    CreatePropertyRequestRequest:
+      type: object
+      description: |-
+        Accepts property creation data from API specification or Mobile Owner registration flow.
+        Supports:
+        - Standard spec: name, propertyType, address, location
+        - Mobile registration fields: propertyName, selectedStayType, stayCategory, location,
+          selectedFacilities, basicRent, coverImage, galleryImages, totalFloorsInput, floors
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        propertyName:
+          type: string
+          minLength: 1
+          maxLength: 200
+        propertyType:
+          type: string
+          minLength: 1
+        stayType:
+          type: string
+          minLength: 1
+        selectedStayType:
+          type: string
+          minLength: 1
+        stayCategory:
+          type: string
+          minLength: 1
+          default: Boys
+        address:
+          $ref: '#/components/schemas/AddressRequest'
+        location: {}
+        locationName:
+          type: string
+          default: ''
+        selectedFacilities:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        facilities:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        basicRent:
+          type: string
+          default: '0'
+        coverImage:
+          type: string
+          default: ''
+        galleryImages:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        totalFloorsInput:
+          type: string
+          default: '0'
+        totalFloors:
+          type: integer
+          default: 0
+        floors:
+          type: array
+          items: {}
+    HealthData:
+      type: object
+      properties:
+        status:
+          type: string
+        timestamp:
+          type: string
+        services:
+          $ref: '#/components/schemas/HealthServices'
+      required:
+      - services
+      - status
+      - timestamp
+    HealthMeta:
+      type: object
+      properties:
+        requestId:
+          type: string
+      required:
+      - requestId
+    HealthResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/HealthData'
+        meta:
+          $ref: '#/components/schemas/HealthMeta'
+      required:
+      - data
+      - meta
+      - success
+    HealthServices:
+      type: object
+      properties:
+        database:
+          type: string
+      required:
+      - database
+    LocationRequest:
+      type: object
+      properties:
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+    LoginRequest:
+      type: object
+      description: |-
+        Login endpoint supporting:
+        - mobile OR phone OR email
+        - password OR otp
+      properties:
+        mobile:
+          type: string
+          maxLength: 25
+        phone:
+          type: string
+          maxLength: 25
+        email:
+          type: string
+          maxLength: 100
+        otp:
+          type: string
+          default: ''
+    LoginRequestRequest:
+      type: object
+      description: |-
+        Login endpoint supporting:
+        - mobile OR phone OR email
+        - password OR otp
+      properties:
+        mobile:
+          type: string
+          minLength: 1
+          maxLength: 25
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 25
+        email:
+          type: string
+          minLength: 1
+          maxLength: 100
+        password:
+          type: string
+          writeOnly: true
+          default: ''
+        otp:
+          type: string
+          default: ''
+    LogoutRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+      required:
+      - refresh
+    LogoutRequestRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    OwnerProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        mobileNumber:
+          type: string
+          readOnly: true
+        fullName:
+          type: string
+        idType:
+          type: string
+          readOnly: true
+        idNumber:
+          type: string
+          readOnly: true
+        profileImage:
+          type: string
+          readOnly: true
+        kycStatus:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/OwnerProfileStatusEnum'
+        isVerified:
+          type: boolean
+          readOnly: true
+        emergencyContact:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - createdAt
+      - emergencyContact
+      - fullName
+      - id
+      - idNumber
+      - idType
+      - isVerified
+      - kycStatus
+      - mobileNumber
+      - profileImage
+    OwnerProfileStatusEnum:
+      enum:
+      - UNDER_REVIEW
+      - ACTIVE
+      - INACTIVE
+      - SUSPENDED
+      type: string
+      description: |-
+        * `UNDER_REVIEW` - Under Review
+        * `ACTIVE` - Active
+        * `INACTIVE` - Inactive
+        * `SUSPENDED` - Suspended
+    PaginatedPropertyResponseList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PropertyResponse'
+    PatchedUpdateOwnerProfileRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+        name:
+          type: string
+        emergencyContact:
+          type: string
+        profileImage:
+          type: string
+        image:
+          type: string
+        idType:
+          type: string
+        idNumber:
+          type: string
+    PatchedUpdatePropertyRequestRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        propertyType:
+          $ref: '#/components/schemas/PropertyTypeEnum'
+        address:
+          $ref: '#/components/schemas/AddressRequest'
+        location:
+          $ref: '#/components/schemas/LocationRequest'
+    PatchedUpdateTenantProfileRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+        emergencyContact:
+          type: string
+    PatchedUpdateUserRequestRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+    PropertyResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        propertyCode:
+          type: string
+          readOnly: true
+        ownerMobile:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        propertyType:
+          type: string
+          readOnly: true
+        stayType:
+          type: string
+          readOnly: true
+        stayCategory:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/PropertyResponseStatusEnum'
+        locationName:
+          type: string
+          readOnly: true
+        basicRent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        facilities:
+          readOnly: true
+        coverImage:
+          type: string
+          readOnly: true
+        galleryImages:
+          readOnly: true
+        totalFloors:
+          type: integer
+          readOnly: true
+        floors:
+          readOnly: true
+        address:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        location:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - address
+      - basicRent
+      - coverImage
+      - createdAt
+      - facilities
+      - floors
+      - galleryImages
+      - id
+      - location
+      - locationName
+      - name
+      - ownerMobile
+      - propertyCode
+      - propertyType
+      - stayCategory
+      - stayType
+      - totalFloors
+      - updatedAt
+    PropertyResponseStatusEnum:
+      enum:
+      - UNDER_REVIEW
+      - DRAFT
+      - SUBMITTED
+      - VERIFIED
+      - REJECTED
+      - ACTIVE
+      - INACTIVE
+      type: string
+      description: |-
+        * `UNDER_REVIEW` - Under Review
+        * `DRAFT` - Draft
+        * `SUBMITTED` - Submitted
+        * `VERIFIED` - Verified
+        * `REJECTED` - Rejected
+        * `ACTIVE` - Active
+        * `INACTIVE` - Inactive
+    PropertyTypeEnum:
+      enum:
+      - HOSTEL
+      - APARTMENT
+      - COMMERCIAL
+      - PG
+      - RESIDENTIAL
+      type: string
+      description: |-
+        * `HOSTEL` - Hostel
+        * `APARTMENT` - Apartment
+        * `COMMERCIAL` - Commercial Space
+        * `PG` - PG
+        * `RESIDENTIAL` - Residential
+    RegisterRequest:
+      type: object
+      description: |-
+        Handles user registration from both Web and Mobile frontends.
+        Accepts every field and step from Owner and Tenant registration forms:
+        - User/Auth: mobile, phone, email, password, role
+        - Identity: fullName, full_name, name, ownerName
+        - Owner ID Proof: selectedIdType, idType, id_type, idNumber, id_number
+        - Stay Details: selectedStayType, stayType, stay_type, propertyName, location, locationName, stayCategory, stay_category
+        - Facilities & Pricing: selectedFacilities, facilities, basicRent, basic_rent
+        - Media: coverImage, cover_image, galleryImages, gallery_images
+        - Building Floors & Layout: totalFloorsInput, totalFloors, total_floors, floors, layout_data
+        - Tenant specific: emergencyContact, emergency_contact
+      properties:
+        mobile:
+          type: string
+          maxLength: 25
+        phone:
+          type: string
+          maxLength: 25
+        email:
+          oneOf:
+          - type: string
+            format: email
+            default: ''
+          - type: string
+            maxLength: 0
+        role:
+          type: string
+          default: TENANT
+        fullName:
+          type: string
+          default: ''
+        full_name:
+          type: string
+          default: ''
+        name:
+          type: string
+          default: ''
+        ownerName:
+          type: string
+          default: ''
+        selectedIdType:
+          type: string
+          default: ''
+        idType:
+          type: string
+          default: ''
+        id_type:
+          type: string
+          default: ''
+        idNumber:
+          type: string
+          default: ''
+        id_number:
+          type: string
+          default: ''
+        selectedStayType:
+          type: string
+          default: ''
+        stayType:
+          type: string
+          default: ''
+        stay_type:
+          type: string
+          default: ''
+        propertyName:
+          type: string
+          default: ''
+        location:
+          type: string
+          default: ''
+        locationName:
+          type: string
+          default: ''
+        stayCategory:
+          type: string
+          default: ''
+        stay_category:
+          type: string
+          default: ''
+        selectedFacilities:
+          type: array
+          items:
+            type: string
+        facilities:
+          type: array
+          items:
+            type: string
+        basicRent:
+          type: string
+          default: '0'
+        basic_rent:
+          type: string
+          default: '0'
+        coverImage:
+          type: string
+          default: ''
+        cover_image:
+          type: string
+          default: ''
+        galleryImages:
+          type: array
+          items:
+            type: string
+        gallery_images:
+          type: array
+          items:
+            type: string
+        totalFloorsInput:
+          type: string
+          default: '0'
+        totalFloors:
+          type: integer
+          default: 0
+        total_floors:
+          type: integer
+          default: 0
+        floors:
+          type: array
+          items: {}
+        layout_data:
+          type: array
+          items: {}
+        emergencyContact:
+          type: string
+          default: ''
+        emergency_contact:
+          type: string
+          default: ''
+    RegisterRequestRequest:
+      type: object
+      description: |-
+        Handles user registration from both Web and Mobile frontends.
+        Accepts every field and step from Owner and Tenant registration forms:
+        - User/Auth: mobile, phone, email, password, role
+        - Identity: fullName, full_name, name, ownerName
+        - Owner ID Proof: selectedIdType, idType, id_type, idNumber, id_number
+        - Stay Details: selectedStayType, stayType, stay_type, propertyName, location, locationName, stayCategory, stay_category
+        - Facilities & Pricing: selectedFacilities, facilities, basicRent, basic_rent
+        - Media: coverImage, cover_image, galleryImages, gallery_images
+        - Building Floors & Layout: totalFloorsInput, totalFloors, total_floors, floors, layout_data
+        - Tenant specific: emergencyContact, emergency_contact
+      properties:
+        mobile:
+          type: string
+          minLength: 1
+          maxLength: 25
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 25
+        email:
+          oneOf:
+          - type: string
+            format: email
+            default: ''
+          - type: string
+            maxLength: 0
+        password:
+          type: string
+          writeOnly: true
+          default: ''
+        role:
+          type: string
+          minLength: 1
+          default: TENANT
+        fullName:
+          type: string
+          default: ''
+        full_name:
+          type: string
+          default: ''
+        name:
+          type: string
+          default: ''
+        ownerName:
+          type: string
+          default: ''
+        selectedIdType:
+          type: string
+          default: ''
+        idType:
+          type: string
+          default: ''
+        id_type:
+          type: string
+          default: ''
+        idNumber:
+          type: string
+          default: ''
+        id_number:
+          type: string
+          default: ''
+        selectedStayType:
+          type: string
+          default: ''
+        stayType:
+          type: string
+          default: ''
+        stay_type:
+          type: string
+          default: ''
+        propertyName:
+          type: string
+          default: ''
+        location:
+          type: string
+          default: ''
+        locationName:
+          type: string
+          default: ''
+        stayCategory:
+          type: string
+          default: ''
+        stay_category:
+          type: string
+          default: ''
+        selectedFacilities:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        facilities:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        basicRent:
+          type: string
+          default: '0'
+        basic_rent:
+          type: string
+          default: '0'
+        coverImage:
+          type: string
+          default: ''
+        cover_image:
+          type: string
+          default: ''
+        galleryImages:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        gallery_images:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        totalFloorsInput:
+          type: string
+          default: '0'
+        totalFloors:
+          type: integer
+          default: 0
+        total_floors:
+          type: integer
+          default: 0
+        floors:
+          type: array
+          items: {}
+        layout_data:
+          type: array
+          items: {}
+        emergencyContact:
+          type: string
+          default: ''
+        emergency_contact:
+          type: string
+          default: ''
+    SendOtpRequest:
+      type: object
+      description: Sends OTP to mobile or phone.
+      properties:
+        mobile:
+          type: string
+          maxLength: 25
+        phone:
+          type: string
+          maxLength: 25
+        purpose:
+          type: string
+          default: REGISTRATION
+    SendOtpRequestRequest:
+      type: object
+      description: Sends OTP to mobile or phone.
+      properties:
+        mobile:
+          type: string
+          minLength: 1
+          maxLength: 25
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 25
+        purpose:
+          type: string
+          minLength: 1
+          default: REGISTRATION
+    TenantProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        mobileNumber:
+          type: string
+          readOnly: true
+        fullName:
+          type: string
+        emergencyContact:
+          type: string
+        status:
+          $ref: '#/components/schemas/TenantProfileStatusEnum'
+        isVerified:
+          type: boolean
+          readOnly: true
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - createdAt
+      - emergencyContact
+      - fullName
+      - id
+      - isVerified
+      - mobileNumber
+    TenantProfileStatusEnum:
+      enum:
+      - ACTIVE
+      - INACTIVE
+      - BLACKLISTED
+      type: string
+      description: |-
+        * `ACTIVE` - Active
+        * `INACTIVE` - Inactive
+        * `BLACKLISTED` - Blacklisted
+    TerminateSessionData:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+      - message
+    TerminateSessionResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/TerminateSessionData'
+      required:
+      - data
+      - success
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+      required:
+      - refresh
+    TokenRefreshRequestRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    UpdateUserRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+    UserSessionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        ipAddress:
+          type: string
+          nullable: true
+        userAgent:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+      required:
+      - createdAt
+      - id
+      - ipAddress
+      - isActive
+      - userAgent
+    VerifyOtpRequest:
+      type: object
+      description: Verifies OTP using mobile/phone and otp/code.
+      properties:
+        mobile:
+          type: string
+          maxLength: 25
+        phone:
+          type: string
+          maxLength: 25
+        otp:
+          type: string
+          maxLength: 10
+        code:
+          type: string
+          maxLength: 10
+        purpose:
+          type: string
+          default: REGISTRATION
+    VerifyOtpRequestRequest:
+      type: object
+      description: Verifies OTP using mobile/phone and otp/code.
+      properties:
+        mobile:
+          type: string
+          minLength: 1
+          maxLength: 25
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 25
+        otp:
+          type: string
+          minLength: 1
+          maxLength: 10
+        code:
+          type: string
+          minLength: 1
+          maxLength: 10
+        purpose:
+          type: string
+          minLength: 1
+          default: REGISTRATION
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

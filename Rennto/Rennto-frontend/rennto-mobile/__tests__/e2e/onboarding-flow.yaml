@@ -1,0 +1,69 @@
+appId: in.rennto.app
+---
+# ==============================================================================
+# Rennto Mobile - Automated End-to-End Test Suite (Maestro / Appium compatible)
+# Flow: Splash -> Onboarding Carousel -> Role Selection -> Workspace Navigation
+# ==============================================================================
+
+- launchApp:
+    clearState: true
+
+# 1. Verify Splash Screen & Branding Elements
+- assertVisible:
+    id: "splash-screen"
+- assertVisible:
+    id: "splash-logo"
+- assertVisible:
+    id: "splash-tagline"
+
+# 2. Wait for auto-navigation to Onboarding Carousel
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-screen"
+    timeout: 5000
+
+# 3. Verify Onboarding Slides & Navigation
+- assertVisible:
+    id: "onboarding-slide-0"
+- assertVisible:
+    id: "onboarding-next-btn"
+- assertVisible:
+    id: "onboarding-skip-btn"
+
+# 4. Tap Next to slide 1
+- tapOn:
+    id: "onboarding-next-btn"
+
+# 5. Tap Skip to jump to final slide
+- tapOn:
+    id: "onboarding-skip-btn"
+
+# 6. Verify and Tap "Get Started"
+- assertVisible:
+    id: "onboarding-get-started-btn"
+- tapOn:
+    id: "onboarding-get-started-btn"
+
+# 7. Verify Role Selection Screen
+- extendedWaitUntil:
+    visible:
+      id: "role-selection-screen"
+    timeout: 3000
+- assertVisible:
+    id: "role-bottom-card"
+- assertVisible:
+    id: "role-owner-btn"
+- assertVisible:
+    id: "role-tenant-btn"
+
+# 8. Test Role Interactions (stays on Role Selection screen)
+- tapOn:
+    id: "role-tenant-btn"
+- assertVisible:
+    id: "role-selection-screen"
+
+- tapOn:
+    id: "role-owner-btn"
+- assertVisible:
+    id: "role-selection-screen"
+

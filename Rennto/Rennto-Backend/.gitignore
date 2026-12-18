@@ -1,0 +1,37 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Database
+*.sqlite3
+db.sqlite3
+
+# Logs and runtime
+*.log
+celerybeat-schedule
+celerybeat.pid
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Static and media uploads
+media/
+mediafiles/
+staticfiles/

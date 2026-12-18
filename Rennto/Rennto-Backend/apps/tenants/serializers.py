@@ -1,0 +1,41 @@
+"""Tenant serializers delegate to interfaces.serializers."""
+from apps.tenants.interfaces.serializers import (
+    CreateScheduledVisitSerializer,
+    CreateTenantIssueSerializer,
+    CreateTenantJoiningRequestSerializer,
+    CreateTenantStayRequestSerializer,
+    ProcessMoveInPaymentSerializer,
+    ReviewTenantIDProofSerializer,
+    SubmitTenantIDProofSerializer,
+    TenantIssueSerializer,
+    TenantJoiningRequestSerializer,
+    TenantProfileSerializer,
+    TenantScheduledVisitSerializer,
+    TenantStayRequestSerializer,
+    UpdateJoiningRequestStatusSerializer,
+    UpdateScheduledVisitStatusSerializer,
+    UpdateTenantIssueStatusSerializer,
+    UpdateTenantProfileSerializer,
+    UpdateTenantStayRequestStatusSerializer,
+)
+
+__all__ = [
+    "TenantProfileSerializer",
+    "UpdateTenantProfileSerializer",
+    "CreateTenantJoiningRequestSerializer",
+    "TenantJoiningRequestSerializer",
+    "UpdateJoiningRequestStatusSerializer",
+    "SubmitTenantIDProofSerializer",
+    "ReviewTenantIDProofSerializer",
+    "ProcessMoveInPaymentSerializer",
+    "TenantScheduledVisitSerializer",
+    "CreateScheduledVisitSerializer",
+    "UpdateScheduledVisitStatusSerializer",
+    "TenantIssueSerializer",
+    "CreateTenantIssueSerializer",
+    "UpdateTenantIssueStatusSerializer",
+    "TenantStayRequestSerializer",
+    "CreateTenantStayRequestSerializer",
+    "UpdateTenantStayRequestStatusSerializer",
+]
+

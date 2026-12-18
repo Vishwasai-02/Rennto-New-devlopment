@@ -1,0 +1,152 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  sectionCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 18,
+    marginTop: 8,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  sectionTitleRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#111827',
+    letterSpacing: -0.3,
+  },
+  sectionSubtitle: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginTop: 2,
+  },
+  acToggleRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#F9FAFB',
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderRadius: 14,
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    gap: 8,
+    overflow: 'hidden',
+  },
+  acToggleText: {
+    flex: 1,
+    flexShrink: 1,
+    fontSize: 12.5,
+    fontWeight: '700',
+    color: '#374151',
+  },
+  acToggleButtons: {
+    flexDirection: 'row',
+    flexShrink: 0,
+    backgroundColor: '#E5E7EB',
+    borderRadius: 9,
+    padding: 2.5,
+    gap: 2,
+  },
+  acToggleButton: {
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderRadius: 7,
+  },
+  acToggleButtonActive: {
+    backgroundColor: '#7C3AED',
+  },
+  acToggleBtnText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#4B5563',
+  },
+  acToggleBtnTextActive: {
+    color: '#FFFFFF',
+  },
+  sharingCardsWrap: {
+    gap: 12,
+  },
+  sharingCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 14,
+    borderWidth: 1.5,
+    borderColor: '#E5E7EB',
+  },
+  sharingCardActive: {
+    borderColor: '#7C3AED',
+    backgroundColor: '#FAF5FF',
+  },
+  sharingCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 8,
+  },
+  sharingTitleWrap: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginRight: 8,
+    flexShrink: 1,
+  },
+  titleWithBadge: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flexWrap: 'wrap',
+    flexShrink: 1,
+  },
+  sharingTitle: {
+    fontSize: 14.5,
+    fontWeight: '800',
+    color: '#111827',
+    flexShrink: 1,
+  },
+  popularPill: {
+    backgroundColor: '#FEF3C7',
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 6,
+    flexShrink: 0,
+    alignSelf: 'center',
+  },
+  popularPillText: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: '#D97706',
+  },
+  priceCol: {
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  sharingPrice: {
+    fontSize: 15.5,
+    fontWeight: '900',
+    color: '#7C3AED',
+  },
+  sharingPerMonth: {
+    fontSize: 11.5,
+    fontWeight: '600',
+    color: '#6B7280',
+  },
+});
+
+export default styles;

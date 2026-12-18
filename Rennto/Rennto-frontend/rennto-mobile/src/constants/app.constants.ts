@@ -1,0 +1,6 @@
+﻿export const APP_CONSTANTS = {
+  PAGE_SIZE: 20,
+  DEFAULT_MAX_PRICE: 100000,
+  SUPPORT_PHONE: '+919876543210',
+};
+export default APP_CONSTANTS;

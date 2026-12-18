@@ -1,0 +1,1 @@
+Feature module placeholder. Add screen components, API hooks, validation, and tests here as the workflow is implemented.
